@@ -19,7 +19,11 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
   font-family: var(--sans);
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(255,255,255,0.07), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 100% 100%, rgba(255,255,255,0.045), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
@@ -472,23 +476,28 @@ button.btn { font: inherit; }
    HABILIDADES
    =========================== */
 .skills-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
 }
 
 .skill-item {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--border);
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   position: relative;
-  transition: padding-left 0.25s ease;
+  overflow: hidden;
   cursor: default;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
-.skill-item:first-child { border-top: 1px solid var(--border); }
-.skill-item:hover { padding-left: 8px; }
+.skill-item:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  background: rgba(255,255,255,0.03);
+}
 
 .skill-ico {
   width: 40px;
@@ -501,17 +510,20 @@ button.btn { font: inherit; }
   font-size: 1.1rem;
   color: var(--text);
   flex-shrink: 0;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background 0.2s, transform 0.3s ease;
 }
 .skill-item:hover .skill-ico {
   border-color: var(--border-strong);
   background: rgba(255,255,255,0.04);
+  transform: scale(1.08);
 }
 
 .skill-info {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1;
+  min-width: 0;
 }
 .skill-info strong {
   font-family: var(--mono);
@@ -524,17 +536,34 @@ button.btn { font: inherit; }
   color: var(--text-muted);
 }
 
+.skill-bar {
+  margin-top: 10px;
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--text);
+  border-radius: 2px;
+}
+
 .skill-line {
   position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 1px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
   background: var(--text);
-  transition: width 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
 }
-.skill-item:hover .skill-line { width: 24px; }
+.skill-item:hover .skill-line { transform: scaleX(1); }
 
 /* ===========================
    PROJETOS
