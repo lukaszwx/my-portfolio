@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Logo Lucas Neves">
+  <!-- Moldura estilo janela de terminal. currentColor deixa a cor sob controle do CSS externo (preto no claro, branco no escuro) -->
+  <rect x="20" y="20" width="180" height="180" rx="18" fill="none" stroke="currentColor" stroke-width="8"/>
+
+  <!-- Texto "LN" em fonte monoespaçada -->
+  <text x="72" y="132" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-weight="600" font-size="70" fill="currentColor">LN</text>
+
+  <!-- Cursor de terminal: um retângulo separado (não depende do glifo "_" da fonte, então o alinhamento fica sempre correto) -->
+  <rect class="logo-cursor" x="128" y="108" width="34" height="12" fill="currentColor"/>
+</svg>
