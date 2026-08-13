@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Um único modelo alimenta tanto o card na listagem quanto o modal de detalhes.
+// Antes isso vivia duplicado: metade no index.html, metade no projectsData do main.js.
+model Project {
+  id           String   @id @default(cuid())
+
+  // número exibido no card, ex: "01", "02" (mantido como string pra você
+  // poder controlar manualmente, em vez de depender só da ordem)
+  displayIndex String
+
+  title        String
+  subtitle     String   // ex: "UX · Performance · Design" (usado no modal)
+  labels       String[] // ex: ["UX", "Performance", "Design"] (usado nas tags do card)
+  description  String   @db.Text
+  tech         String[] // ex: ["Next.js", "Node.js", "Prisma", "PostgreSQL"]
+
+  imagePath    String?  // ex: "/assets/cltickets.png"
+  demoUrl      String?
+  codeUrl      String?
+
+  order        Int      @default(0) // controla a ordem de exibição
+  featured     Boolean  @default(false)
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("projects")
+}
