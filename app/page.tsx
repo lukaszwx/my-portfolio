@@ -85,7 +85,43 @@ export default function Home() {
                 <span>CSS</span>
                 <span>JavaScript</span>
                 <span>GSAP</span>
+                <span>Git</span>
+                <span>Next.js</span>
+                <span>Node.js</span>
+                <span>Prisma</span>
+                <span>PostgreSQL</span>
+                <span>React Native</span>
               </div>
+            </div>
+
+            <div className="hero-visual" aria-hidden="true">
+              <div className="hero-visual-inner">
+                <div className="hero-visual-bg"></div>
+                <img src="/assets/Lucas.jpeg" alt="" className="hero-visual-img" />
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-footer">
+            <div className="hero-socials">
+              <a
+                href="https://github.com/lukaszwx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <i className="fa-brands fa-github" aria-hidden="true"></i>
+                <span className="sr-only">GitHub</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/lucasneves"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <i className="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span className="sr-only">LinkedIn</span>
+              </a>
             </div>
           </div>
 
