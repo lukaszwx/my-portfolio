@@ -93,14 +93,14 @@ export default function Home() {
                 <span>React Native</span>
               </div>
             </div>
-
+{/* 
             <div className="hero-visual" aria-hidden="true">
               <div className="hero-visual-inner">
                 <div className="hero-visual-bg"></div>
                 <img src="/assets/Lucas.jpeg" alt="" className="hero-visual-img" />
               </div>
             </div>
-          </div>
+          </div> */}
 
           <div className="hero-footer">
             <div className="hero-socials">
