@@ -1,23 +1,80 @@
 // atualiza o ano do rodapé automaticamente, sem precisar mexer no HTML todo ano
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-// todas as animações dependem do GSAP, então se ele não carregar (CDN fora do ar, etc.) a página continua funcionando normal, só sem os efeitos
+// animação do loader (nó se desenhando do centro pras pontas) roda num escopo isolado,
+// separado da timeline principal, pra não disputar com os ScrollTriggers do resto da página
+function initLoader() {
+  if (typeof gsap === 'undefined') return null;
+
+  const lines = document.querySelectorAll('.node-line');
+  const centerDot = document.querySelector('#node-center');
+  const cornerDots = document.querySelectorAll('.node-corner');
+  if (!lines.length || !centerDot) return null;
+
+  // mede o comprimento real de cada linha e esconde ela via dasharray/dashoffset,
+  // assim dá pra animar o "desenho" do traço até o comprimento total
+  lines.forEach((line) => {
+    const length = line.getTotalLength();
+    line.style.strokeDasharray = length;
+    line.style.strokeDashoffset = length;
+  });
+
+  // resolve assim que os nós terminarem de se conectar pela primeira vez, pra
+  // garantir que quem entra no site sempre veja a animação completa antes do
+  // loader sumir, mesmo quando a página carrega rápido demais (cache, local etc.)
+  let resolveFirstPlay;
+  const firstPlay = new Promise((resolve) => { resolveFirstPlay = resolve; });
+
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4 });
+
+  tl.from(centerDot, {
+      scale: 0,
+      transformOrigin: '50% 50%',
+      duration: 0.3,
+      ease: 'back.out(2)',
+    })
+    .to(lines, {
+      strokeDashoffset: 0,
+      duration: 0.5,
+      stagger: 0.12,
+      ease: 'power1.out',
+    })
+    .from(cornerDots, {
+      scale: 0,
+      transformOrigin: '50% 50%',
+      duration: 0.25,
+      stagger: 0.12,
+      ease: 'back.out(2)',
+    }, '-=0.55')
+    .call(() => resolveFirstPlay());
+
+  return { tl, firstPlay };
+}
+
+const loader = initLoader();
+
+// todas as outras animações dependem do GSAP, então se ele não carregar (CDN fora do ar, etc.) a página continua funcionando normal, só sem os efeitos
 window.addEventListener('load', () => {
+  // esconde o loader só depois que a página carregou E os nós já terminaram
+  // de se conectar pelo menos uma vez — assim a animação nunca é cortada
+  const hideLoader = () => {
+    loader?.tl.kill();
+    const loaderEl = document.getElementById('loader');
+    if (loaderEl) {
+      loaderEl.classList.add('hidden');
+      loaderEl.addEventListener('transitionend', () => loaderEl.remove(), { once: true });
+    }
+  };
+
+  if (loader) {
+    loader.firstPlay.then(hideLoader);
+  } else {
+    hideLoader();
+  }
+
   if (typeof gsap === 'undefined') return;
 
   gsap.registerPlugin(ScrollTrigger);
-
-  // some com o loader inicial assim que a página termina de carregar
-  const loader = document.querySelector('.loader');
-  if (loader) {
-    gsap.to(loader, {
-      opacity: 0,
-      duration: 0.5,
-      delay: 0.3,
-      ease: 'power2.out',
-      onComplete: () => loader.remove()
-    });
-  }
 
   // header entra de cima, discretamente
   gsap.from('.header', { opacity: 0, y: -16, duration: 0.7, ease: 'power2.out', delay: 0.5 });

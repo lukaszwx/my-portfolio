@@ -1,0 +1,230 @@
+/* Estilos do painel /admin. Importado só nessa rota (app/admin/page.tsx),
+   reaproveita as variáveis de cor/fonte já definidas em app/globals.css
+   (:root) pra manter a mesma identidade visual do site público. */
+
+.admin-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  padding: 48px 24px;
+}
+
+.admin-container {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* --- tela de login --- */
+.admin-login {
+  max-width: 360px;
+  margin: 120px auto 0;
+}
+
+.admin-login-title {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.admin-login-form {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-login-form .admin-input {
+  flex: 1;
+}
+
+/* --- topo do painel --- */
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.admin-title {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* --- seções --- */
+.admin-section {
+  margin-bottom: 48px;
+}
+
+.admin-section-title {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* --- cards de projeto existente --- */
+.admin-project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.admin-project + .admin-project {
+  margin-top: 0;
+}
+
+.admin-project-summary {
+  cursor: pointer;
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--text);
+  list-style: none;
+}
+
+.admin-project-summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-project-summary::before {
+  content: "+ ";
+  color: var(--text-muted);
+  font-family: var(--mono);
+}
+
+.admin-project[open] .admin-project-summary::before {
+  content: "− ";
+}
+
+.admin-project-body {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* --- formulário --- */
+.admin-form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-field-label {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.admin-field-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-input,
+.admin-textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  transition: border-color 0.2s ease;
+}
+
+.admin-input:focus,
+.admin-textarea:focus {
+  outline: none;
+  border-color: var(--border-strong);
+}
+
+.admin-input-mono {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.admin-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.admin-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--text);
+}
+
+/* --- botões --- */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  border: none;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.admin-btn-primary {
+  background: #fff;
+  color: #000;
+}
+.admin-btn-primary:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+.admin-btn-ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.admin-btn-ghost:hover {
+  border-color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* discreto de propósito: sem preencher com vermelho sólido, só um aviso sutil */
+.admin-btn-danger {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  background: transparent;
+  padding: 8px 16px;
+  font-size: 0.72rem;
+}
+.admin-btn-danger:hover {
+  border-color: rgba(239, 68, 68, 0.6);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.admin-btn:active {
+  transform: translateY(0) !important;
+}
+
+.admin-form-submit {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.admin-delete-form {
+  margin-top: 12px;
+}

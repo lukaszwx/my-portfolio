@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Animação de carregamento">
+  <!-- Linhas de conexão: cada uma vai ser "desenhada" via stroke-dasharray/stroke-dashoffset no JS -->
+  <line class="node-line" x1="100" y1="100" x2="55" y2="55" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <line class="node-line" x1="100" y1="100" x2="145" y2="55" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <line class="node-line" x1="100" y1="100" x2="55" y2="145" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <line class="node-line" x1="100" y1="100" x2="145" y2="145" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Nó central -->
+  <circle id="node-center" class="node-dot" cx="100" cy="100" r="16" fill="currentColor"/>
+
+  <!-- 4 nós das pontas -->
+  <circle class="node-dot node-corner" cx="55" cy="55" r="12" fill="currentColor"/>
+  <circle class="node-dot node-corner" cx="145" cy="55" r="12" fill="currentColor"/>
+  <circle class="node-dot node-corner" cx="55" cy="145" r="12" fill="currentColor"/>
+  <circle class="node-dot node-corner" cx="145" cy="145" r="12" fill="currentColor"/>
+</svg>
